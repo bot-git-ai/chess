@@ -28,7 +28,11 @@ master through the tool's `release`; nothing is ever pushed by hand.
     src/style.css    the family palette (dark first), the board, the
                      highlights. No <style> block anywhere.
     build.rs         writes dist/ and derives the worker's cache version
-                     from the bytes of everything in it.
+                     from the bytes of everything in it — the shell files it
+                     writes and the two wasm artefacts wasm-bindgen wrote
+                     before it. Without the wasm, a Rust-only change ships
+                     under the same cache name and browsers keep the old
+                     cached app.
 
 ## Decisions worth knowing
 
